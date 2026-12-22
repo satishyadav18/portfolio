@@ -11,3 +11,22 @@
 .visual4{background:radial-gradient(ellipse at 50% 60%,#3e5c70,#182b36 55%,#0b171d)}.project-link{margin-top:16px}
 .cert-links{display:grid;gap:12px;margin-top:14px}.cert-links a{display:flex;align-items:center;gap:8px;width:fit-content;color:#a7c4bb;font-size:13px;line-height:1.5;transition:color .2s}.cert-links a:hover{color:#a4f5df}.light .cert-links a{color:#365b4e}.light .cert-links a:hover{color:#087357}
 .visual5{background:radial-gradient(ellipse at 50% 60%,#486b62,#1a302c 55%,#0b1719)}
+/* Touch and pointer depth: vertical scrolling remains native. */
+.hero-art,.project{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.hero-art:active,.project:active .project-visual{box-shadow:0 12px 35px #0008,0 0 45px #8df5d64a}
+.project:active .project-visual{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.975)}
+.btn:active,.contact-box>a:active,.cert-links a:active{transform:scale(.97)}
+.project-visual:after,.hero-art:after{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),#c1ffea35,transparent 65%)}
+.project-visual:before{animation:surface-drift 14s ease-in-out infinite}
+.project:nth-child(2n) .project-visual:before{animation-delay:-7s}
+.section-label:before{content:'◆';display:inline-block;margin-right:10px;font-size:8px;animation:marker-pulse 3s ease-in-out infinite}
+.experience:before{animation:timeline-glow 4s ease-in-out infinite}
+.skill{position:relative;overflow:hidden}.skill:before{content:'';position:absolute;top:0;bottom:0;left:0;width:2px;background:#93f6dc;opacity:.3;transition:opacity .25s,box-shadow .25s}.skill:hover:before,.skill:active:before{opacity:1;box-shadow:0 0 14px #93f6dc}
+.contact-box{box-shadow:0 25px 60px #0003;transition:transform .3s,box-shadow .3s}.contact-box:hover,.contact-box:active{transform:translateY(-4px);box-shadow:0 30px 70px #0005,0 0 30px #8af4d016}
+.contour-field{transform:translateY(calc(var(--scroll,0) * -0.16px))}
+@keyframes surface-drift{0%,100%{opacity:.45;transform:perspective(400px) rotateX(40deg) scale(1.4) translateY(0)}50%{opacity:.8;transform:perspective(400px) rotateX(40deg) scale(1.45) translateY(-8px)}}
+@keyframes marker-pulse{50%{opacity:.45;text-shadow:0 0 12px #93f6dc}}
+@keyframes timeline-glow{50%{box-shadow:0 0 15px #93f6dc;width:20%}}
+@media(hover:none){.project-info>svg{transform:translate(2px,-2px)}.project-visual{box-shadow:0 14px 32px #0004}.project:active .project-info{border-color:#99f2d9}.hero-art{box-shadow:0 20px 55px #0006}.btn{min-height:48px}}
+.still .contour-field,.still .contact-box,.still .project:active .project-visual{transform:none!important}.still .project-visual:before,.still .section-label:before,.still .experience:before{animation:none!important}
+@media(prefers-reduced-motion:reduce){.contour-field,.contact-box,.project:active .project-visual{transform:none!important}.project-visual:before,.section-label:before,.experience:before{animation:none!important}}
